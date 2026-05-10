@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        working-directory: backend
+        run: pip install -r requirements.txt
+
+      - name: Lint with ruff
+        working-directory: backend
+        run: |
+          pip install ruff
+          ruff check . --ignore E501
+
+      - name: Type-check with mypy
+        working-directory: backend
+        run: |
+          pip install mypy
+          mypy . --ignore-missing-imports --exclude venv
+
+      - name: Test FastAPI startup
+        working-directory: backend
+        env:
+          GROQ_API_KEY: test_key_for_ci
+        run: |
+          pip install httpx pytest pytest-asyncio
+          python -c "from main import app; print('✅ App imports OK')"

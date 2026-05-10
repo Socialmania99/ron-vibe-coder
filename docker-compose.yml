@@ -1,0 +1,16 @@
+version: "3.9"
+
+services:
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - GROQ_API_KEY=${GROQ_API_KEY}
+      - DEFAULT_MODEL=${DEFAULT_MODEL:-llama-3.3-70b-versatile}
+      - PORT=8000
+    volumes:
+      - ./backend/data:/app/data
+    restart: unless-stopped

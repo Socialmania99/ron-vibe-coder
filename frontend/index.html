@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ron Vibe Coder — AI Coding Agent</title>
+<meta name="description" content="AI-powered coding agent dashboard by Ron">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ── SIDEBAR ── -->
+  <aside id="sidebar">
+    <div class="sb-logo">
+      <div class="sb-logo-icon">R</div>
+      <span class="sb-logo-name">Ron Vibe</span>
+    </div>
+    <nav class="sb-nav">
+      <div class="nav-it on" data-v="home"     onclick="App.go('home',this)">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>Home
+      </div>
+      <div class="nav-it" data-v="projects" onclick="App.go('projects',this)">
+        <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/></svg>Projects
+      </div>
+      <div class="nav-it" data-v="deploy"   onclick="App.go('deploy',this)">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>Deploy
+      </div>
+      <div class="nav-it" data-v="secrets"  onclick="App.go('secrets',this)">
+        <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>Secrets
+      </div>
+      <div class="nav-it" data-v="chat"     onclick="App.go('chat',this)">
+        <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>AI Agent
+      </div>
+      <div class="nav-it" onclick="Theme.openSettings()">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        Settings<span class="nav-badge" id="n-badge">!</span>
+      </div>
+      <div class="nav-sec">Recents</div>
+      <div id="rec-list"></div>
+    </nav>
+    <div class="sb-user" onclick="Theme.openSettings()">
+      <div class="u-avatar" id="u-av">RV</div>
+      <div style="flex:1;min-width:0">
+        <div class="u-name" id="u-name">Ron</div>
+        <div class="u-role" id="u-role">Vibe Coder</div>
+      </div>
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0;color:var(--text3)"><polyline points="6 9 12 15 18 9"/></svg>
+    </div>
+  </aside>
+
+  <!-- ── CONTENT ── -->
+  <div id="content">
+    <header id="topbar">
+      <button class="tb-proj" id="tb-pname" onclick="App.go('chat')">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        New Chat
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="tb-gap"></div>
+      <button class="tb-icon" id="theme-btn" onclick="Theme.toggle()" title="Toggle theme">🌙</button>
+      <button class="tb-icon" onclick="App.toggleCfg()" title="Quick config">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+      </button>
+      <button class="tb-btn" onclick="App.share()">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Share
+      </button>
+      <button class="tb-btn pri" onclick="Agent.newChat()">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>New Chat
+      </button>
+    </header>
+
+    <!-- Config strip -->
+    <div id="cfg-panel">
+      <div class="cfg-row">
+        <span class="cfg-lbl">MODEL</span>
+        <select class="cfg-sel" id="cfg-model">
+          <option value="llama-3.3-70b-versatile">Llama 3.3 70B</option>
+          <option value="llama-3.1-8b-instant">Llama 3.1 8B (Fast)</option>
+          <option value="mixtral-8x7b-32768">Mixtral 8x7B</option>
+          <option value="gemma2-9b-it">Gemma 2 9B</option>
+        </select>
+        <button class="cfg-save" onclick="App.saveCfg()">SAVE</button>
+        <button class="cfg-save" style="background:transparent;border:1px solid var(--card-border);color:var(--text2);margin-left:auto" onclick="App.toggleCfg()">CLOSE</button>
+      </div>
+    </div>
+
+    <div id="main">
+      <!-- HOME -->
+      <div id="vh">
+        <div class="h-greet"><h1>Hi <span id="greet-name">Ron</span> 👋</h1></div>
+        <p class="h-sub">Build anything with AI — write code, deploy apps, and ship faster than ever.</p>
+        <div class="build-card">
+          <textarea class="build-ta" id="build-inp" placeholder="Describe The Idea You Want To Build..." rows="4"></textarea>
+          <div class="build-acts">
+            <button class="build-icon" title="Attach file" onclick="alert('File attach — coming soon')">
+              <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <button class="build-icon" title="Suggest idea" onclick="App.suggest()">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+            </button>
+            <button class="build-icon" title="Voice input">
+              <svg viewBox="0 0 24 24"><path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z"/><path d="M19 10v2a7 7 0 01-14 0v-2M12 19v4M8 23h8"/></svg>
+            </button>
+            <div class="build-gap"></div>
+            <button class="start-btn" onclick="App.startBuild()">
+              <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+              Start Chat
+            </button>
+          </div>
+        </div>
+        <div class="tpl-title">Start with a template</div>
+        <div class="tpl-grid" id="tpl-grid"></div>
+      </div>
+
+      <!-- PROJECTS -->
+      <div id="vp">
+        <div class="v-hdr">
+          <div class="v-title">Projects</div>
+          <button class="v-btn" onclick="Projects.openModal()">
+            <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>New Project
+          </button>
+        </div>
+        <div class="ftabs" id="ftabs">
+          <div class="ftab on" onclick="Projects.filter('all',this)">All</div>
+          <div class="ftab" onclick="Projects.filter('web',this)">Web App</div>
+          <div class="ftab" onclick="Projects.filter('mobile',this)">Mobile</div>
+          <div class="ftab" onclick="Projects.filter('ai',this)">AI</div>
+          <div class="ftab" onclick="Projects.filter('game',this)">Game</div>
+          <div class="ftab" onclick="Projects.filter('api',this)">API</div>
+          <div class="ftab" onclick="Projects.filter('data',this)">Data</div>
+        </div>
+        <div class="proj-grid" id="proj-grid"></div>
+      </div>
+
+      <!-- DEPLOY -->
+      <div id="vd">
+        <div class="v-hdr"><div class="v-title">Deploy</div></div>
+        <div class="dep-grid" id="dep-grid"></div>
+        <div class="sec-title">Recent Deployments</div>
+        <div id="dep-list"></div>
+      </div>
+
+      <!-- SECRETS -->
+      <div id="vs">
+        <div class="v-hdr">
+          <div class="v-title">Secrets & Keys</div>
+        </div>
+        <div class="sec-bar">
+          <input id="sk-inp" placeholder="KEY_NAME" style="width:150px;font-family:var(--mono);font-size:12px">
+          <div class="sec-div"></div>
+          <input id="sv-inp" placeholder="secret value..." type="password" style="font-size:12px">
+          <button class="sec-add" onclick="Secrets.add()">Add Secret</button>
+        </div>
+        <div id="sec-list"></div>
+      </div>
+
+      <!-- CHAT -->
+      <div id="vc">
+        <div class="chat-msgs" id="chat-msgs"></div>
+        <div class="chat-chips" id="chat-chips"></div>
+        <div class="chat-bar">
+          <div class="chat-wrap">
+            <textarea id="chat-ta" rows="1" placeholder="Ask Ron Vibe Coder to build anything..."></textarea>
+            <button class="chat-send" id="chat-send" disabled>
+              <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>Run
+            </button>
+          </div>
+          <div class="chat-hint">ENTER send · SHIFT+ENTER newline · Python backend · Groq free API · Zero Anthropic tokens</div>
+        </div>
+      </div>
+    </div><!-- /main -->
+
+    <div id="sb">
+      <div class="sb-it"><div class="sb-dot r" id="sb-dot"></div><span id="sb-lbl">CONNECTING...</span></div>
+      <div class="sb-it" style="margin-left:auto" id="sb-mdl"></div>
+      <div class="sb-it" id="sb-tok" style="display:none"></div>
+    </div>
+  </div><!-- /content -->
+</div><!-- /app -->
+
+<!-- KEY MODAL -->
+<div class="overlay hid" id="key-modal">
+  <div class="modal">
+    <div class="m-title">⚙️ Backend Not Found</div>
+    <div class="m-sub">The Python backend isn't running. Start it with:<br><code style="background:var(--input);padding:4px 8px;border-radius:4px;font-size:12px">cd backend && uvicorn main:app --reload</code></div>
+    <div class="m-footer"><button class="m-ok" onclick="Agent.retryConnect()">Retry Connection</button></div>
+  </div>
+</div>
+
+<!-- SETTINGS MODAL -->
+<div class="overlay hid" id="set-modal">
+  <div class="modal">
+    <div class="m-title">Settings</div>
+    <div class="m-sub">Customize your Ron Vibe Coder workspace.</div>
+    <div class="m-field"><label class="m-label">Your Name</label><input type="text" class="m-inp ns" id="s-name" placeholder="Ron"></div>
+    <div class="m-field"><label class="m-label">Role / Title</label><input type="text" class="m-inp ns" id="s-role" placeholder="Vibe Coder"></div>
+    <div class="m-field">
+      <label class="m-label">Default Model</label>
+      <select class="m-sel" id="s-model">
+        <option value="llama-3.3-70b-versatile">Llama 3.3 70B (Recommended)</option>
+        <option value="llama-3.1-8b-instant">Llama 3.1 8B (Fastest)</option>
+        <option value="mixtral-8x7b-32768">Mixtral 8x7B</option>
+        <option value="gemma2-9b-it">Gemma 2 9B</option>
+      </select>
+    </div>
+    <div class="m-field">
+      <label class="m-label">Theme</label>
+      <select class="m-sel" id="s-theme"><option value="light">☀️ Light</option><option value="dark">🌙 Dark</option></select>
+    </div>
+    <div class="m-footer">
+      <button class="m-cancel" onclick="Theme.closeSettings()">Cancel</button>
+      <button class="m-ok" onclick="Theme.saveSettings()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- NEW PROJECT MODAL -->
+<div class="overlay hid" id="proj-modal">
+  <div class="modal">
+    <div class="m-title">New Project</div>
+    <div class="m-sub">Create a new project in your workspace.</div>
+    <div class="m-field"><label class="m-label">Project Name</label><input type="text" class="m-inp ns" id="pj-name" placeholder="my-awesome-app"></div>
+    <div class="m-field">
+      <label class="m-label">Type</label>
+      <select class="m-sel" id="pj-type">
+        <option value="web">🌐 Web App</option>
+        <option value="mobile">📱 Mobile App</option>
+        <option value="ai">🤖 AI Agent</option>
+        <option value="game">🎮 Game</option>
+        <option value="api">⚡ API Backend</option>
+        <option value="data">📊 Data App</option>
+      </select>
+    </div>
+    <div class="m-field"><label class="m-label">Description (optional)</label><input type="text" class="m-inp ns" id="pj-desc" placeholder="What does this project do?"></div>
+    <div class="m-footer">
+      <button class="m-cancel" onclick="Projects.closeModal()">Cancel</button>
+      <button class="m-ok" onclick="Projects.create()">Create Project</button>
+    </div>
+  </div>
+</div>
+
+<!-- JS Modules -->
+<script src="js/theme.js"></script>
+<script src="js/projects.js"></script>
+<script src="js/deploy.js"></script>
+<script src="js/secrets.js"></script>
+<script src="js/agent.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
